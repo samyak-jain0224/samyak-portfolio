@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samyak Jain | AI student and web builder</title>
+<meta name="description" content="Portfolio of Samyak Jain, BTech Honors Artificial Intelligence Gen AI student.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#f2f0ed;--mute:#97928d;--red:#ff2d3f;--line:#262626;--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}body{background:var(--bg);color:var(--fg);font:400 17px/1.6 'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;text-transform:uppercase}
+h2{font-size:clamp(52px,11vw,170px);margin-bottom:56px}
+section{padding:clamp(80px,12vw,160px) var(--pad);position:relative}
+nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:18px var(--pad);z-index:5;mix-blend-mode:difference;font-size:14px}
+nav div{display:flex;gap:clamp(12px,2.5vw,32px)}nav a:hover{color:var(--red)}
+#hero{height:100vh;height:100svh;min-height:440px;padding:0}
+#c{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.sr{position:absolute;opacity:0;pointer-events:none}
+.foot{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;display:flex;justify-content:space-between;gap:20px;color:var(--mute);font-size:14px;pointer-events:none}
+.lead{font-size:clamp(28px,4.6vw,68px);line-height:1.15;max-width:18ch;margin-left:auto;margin-right:4vw}
+.lead+p{max-width:48ch;margin:40px 0 0 34%;color:var(--mute)}
+.project{display:grid;grid-template-columns:1.9fr 1fr;gap:clamp(24px,4vw,64px);align-items:end}
+.shot{background:var(--fg);color:#000;border-radius:14px;overflow:hidden;transition:transform .4s;transform-style:preserve-3d}
+.bar{padding:12px 16px;border-bottom:1px solid #0002;font-size:13px}
+.screen{aspect-ratio:16/10;padding:7%;display:flex;flex-direction:column;justify-content:space-between;background:#e5f0df}
+.screen .big{font-size:clamp(46px,8vw,130px);color:#173d22}
+.project h3{font-size:clamp(40px,5vw,76px);margin-bottom:20px}
+.project p{color:var(--mute);margin-bottom:28px}
+.btn{display:inline-block;border:1px solid var(--fg);border-radius:99px;padding:14px 28px;transition:.25s}
+.btn:hover{background:var(--red);border-color:var(--red);color:#000}
+.skill{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;transition:padding .35s}
+.skill:hover{padding-left:28px}.skill:hover h3{color:var(--red)}
+.skill h3{font-size:clamp(30px,5.5vw,84px);transition:color .3s}.skill p{color:var(--mute);max-width:32ch}
+.path{margin-left:18%;border-left:1px solid var(--line)}
+.step{padding:0 0 72px 40px;position:relative}
+.step::before{content:"";position:absolute;left:-5px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.step h3{font-size:clamp(30px,4vw,56px);margin-bottom:10px}.step p{color:var(--mute);max-width:52ch}
+#contact{min-height:90vh;display:flex;flex-direction:column;justify-content:center}
+#contact h2{font-size:clamp(70px,19vw,300px)}
+.mail{font-size:clamp(18px,3.4vw,44px);overflow-wrap:anywhere;border-bottom:2px solid var(--red);align-self:flex-start}
+footer{margin-top:80px;color:var(--mute);font-size:14px}
+@media(max-width:760px){.project{grid-template-columns:1fr}.lead+p{margin-left:0}.path{margin-left:0}.skill{flex-direction:column;align-items:flex-start;gap:6px}.foot span+span{display:none}nav>a{width:100%}}
+
+#load{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-content:center;gap:14px;animation:lift .8s 1.3s cubic-bezier(.8,0,.2,1) forwards}
+#load b{font:400 clamp(48px,10vw,120px) Anton,Impact,sans-serif;animation:wipe 1s both}
+#load i{height:2px;background:var(--red);transform-origin:left;animation:grow 1.2s both}
+@keyframes lift{to{transform:translateY(-101%);visibility:hidden}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes grow{from{transform:scaleX(0)}}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;z-index:8}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#bg::before{content:"";position:absolute;inset:-80px;background:linear-gradient(#ffffff0c 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,#ffffff0c 1px,transparent 1px) 0 0/80px 80px;transform:translateY(var(--py,0));mask-image:radial-gradient(#000,transparent 80%)}
+#bg i{position:absolute;top:-200px;left:18%;width:1px;height:200px;background:linear-gradient(transparent,var(--red));animation:fall 7s linear infinite}
+#bg i:nth-child(2){left:57%;animation-duration:11s;animation-delay:2s}#bg i:nth-child(3){left:84%;animation-duration:9s;animation-delay:5s}
+@keyframes fall{to{transform:translateY(130vh)}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+nav a.now{color:var(--red)}
+.ch{display:inline-block}
+.band{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;white-space:nowrap;transform:rotate(-2deg) scale(1.03)}
+.band div{display:inline-block;font:400 clamp(34px,6vw,84px)/1.2 Anton,Impact,sans-serif;text-transform:uppercase;will-change:transform}
+.band em{font-style:normal;color:transparent;-webkit-text-stroke:1px var(--fg)}
+.orb{position:absolute;right:8%;top:14%;width:130px;height:130px;transform-style:preserve-3d;animation:spin 18s linear infinite;pointer-events:none;opacity:.6}
+.orb i{position:absolute;inset:0;border:1px solid #fff6;border-radius:50%}
+.orb i:nth-child(2){transform:rotateY(60deg);border-color:var(--red)}.orb i:nth-child(3){transform:rotateY(120deg)}.orb i:nth-child(4){transform:rotateX(90deg)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(720deg)}}
+.screen{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 20%,#c9e8b5,#e5f0df 60%)}
+.tile{position:absolute;font-size:clamp(34px,5vw,76px);animation:bob 6s ease-in-out infinite alternate;transition:scale .4s}
+.shot:hover .tile{scale:1.35}
+@keyframes bob{to{translate:18px -22px;rotate:20deg}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;list-style:none;font-size:14px}.tags li{border:1px solid var(--line);border-radius:99px;padding:4px 14px}
+.social{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.social a{display:flex;align-items:center;gap:10px}.social svg{width:20px;height:20px;fill:currentColor}
+@media(prefers-reduced-motion:reduce){#load{display:none}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.project{grid-template-columns:1fr}
+.project>div:last-child{max-width:760px;margin-left:auto}
+@media(min-width:761px){.screen{aspect-ratio:16/8}}
+.w{display:inline-block}
+.path{position:relative}
+.path::after{content:"";position:absolute;left:-2px;top:0;width:3px;height:100%;background:var(--red);transform-origin:top;transform:scaleY(var(--p,1))}
+.step::before{z-index:1;transition:box-shadow .3s,scale .3s}
+.step.on::before{box-shadow:0 0 0 7px #ff2d3f33;scale:1.3}
+#prog{height:2px}
+</style>
+</head>
+<body>
+<div id="load" aria-hidden="true"><b>SAMYAK</b><i></i></div><div id="prog"></div>
+<div id="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav><a href="#hero">Samyak Jain</a><div><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div></nav>
+<main>
+<section id="hero"><h1 class="sr">Samyak Jain</h1><canvas id="c" aria-hidden="true"></canvas>
+<div class="foot"><span>AI student who builds for the web</span><span>Move to stir, hold to gather, click to burst</span></div></section>
+
+<div class="band" aria-hidden="true"><div>Curious mind <em>Creative code</em> Curious mind <em>Creative code</em> Curious mind <em>Creative code</em> Curious mind <em>Creative code</em> Curious mind <em>Creative code</em> Curious mind <em>Creative code</em> </div></div>
+<section id="about"><div class="orb" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h2 class="rise">About</h2>
+<p class="lead words">I’m Samyak, studying artificial intelligence and building websites with AI beside me.</p>
+<p class="words">I’m a BTech Honors Artificial Intelligence Gen AI student. I know C programming, and I use AI-assisted development to turn ideas into working websites.</p></section>
+
+<div class="band" aria-hidden="true"><div>Learn it <em>Build it</em> Learn it <em>Build it</em> Learn it <em>Build it</em> Learn it <em>Build it</em> Learn it <em>Build it</em> Learn it <em>Build it</em> </div></div>
+<section id="work"><h2 class="rise">Selected<br>project</h2>
+<article class="project">
+<div class="frame"><a class="shot" href="https://freshmart-two-sage.vercel.app/" target="_blank" rel="noopener" aria-label="Open FreshMart">
+<div class="bar">freshmart-two-sage.vercel.app</div>
+<div class="screen"><span class="tile" style="right:10%;top:12%">🍎</span><span class="tile" style="right:30%;top:40%;animation-delay:-2s">🥕</span><span class="tile" style="right:8%;bottom:16%;animation-delay:-4s">🥦</span><span class="big">Fresh<br>Mart</span><strong>Freshness at your doorstep.</strong></div></a></div>
+<div><h3>FreshMart</h3>
+<p>An online grocery store with product search, filters, a cart and a food recommendation assistant. Built as a college project for Fundamentals of Artificial Intelligence; the assistant is simulated with rule-based JavaScript.</p>
+<ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Rule-based recommendations</li></ul>
+<a class="btn" href="https://freshmart-two-sage.vercel.app/" target="_blank" rel="noopener">Visit FreshMart</a></div></article></section>
+
+<section id="skills"><h2 class="rise">Skills</h2>
+<div class="skill"><h3>C programming</h3><p>My programming foundation.</p></div>
+<div class="skill"><h3>AI-assisted web</h3><p>Building websites with AI tools as a working partner.</p></div>
+<div class="skill"><h3>Frontend craft</h3><p>Frontend development and experiments with layout and motion.</p></div></section>
+
+<section id="journey"><h2 class="rise">Journey</h2>
+<div class="path">
+<div class="step"><h3>Class 10</h3><p>The Advent Academy, Barwaha.</p></div>
+<div class="step"><h3>Class 12, CBSE</h3><p>Shri Kanwar Tara school, Mandleshwar. Across my senior school years I served as house captain and sports team captain, and volunteered at school events.</p></div>
+<div class="step"><h3>Now: BTech Honors</h3><p>Artificial Intelligence Gen AI at Karnavati University. Class of 2030.</p></div></div></section>
+
+<section id="contact"><h2 class="rise">Say<br>hello</h2>
+<a class="mail rise" href="mailto:jainsamyak0224@gmail.com">jainsamyak0224@gmail.com</a>
+<div class="social"><a class="btn" data-social href="LINKEDIN_URL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2.3 9h3.4v12H2.3zM9 9h3.3v1.7c.6-1 1.9-2 3.8-2 3.4 0 4.4 2 4.4 5.4V21h-3.4v-6.2c0-1.600-.3-3-2.2-3s-2.500 1.400-2.5 3.100V21H9z"/></svg><span>LinkedIn</span></a><a class="btn" data-social href="GITHUB_URL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.500c.5.100.7-.2.7-.5v-1.800c-2.800.6-3.400-1.200-3.400-1.200-.4-1.100-1.100-1.400-1.100-1.400-.9-.6.100-.6.100-.6 1 .100 1.500 1 1.500 1 .9 1.500 2.300 1.100 2.900.8.100-.6.300-1.100.6-1.300-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.200-.4-1.300.1-2.600 0 0 .9-.3 2.800 1a9.500 9.500 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .6 1.300.2 2.400.1 2.600.6.700 1 1.600 1 2.700 0 3.900-2.300 4.700-4.600 5 .4.300.7.900.7 1.800V21c0 .3.200.6.700.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></div>
+<footer>© 2026 Samyak Jain, Gandhinagar, Gujarat</footer></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const c=document.getElementById('c'),x=c.getContext('2d');
+let S=0,U=1,W,H,P=[],seen=true,raf,m={x:-999,y:-999,vx:0,vy:0,down:false};
+const W0=()=>innerWidth;
+function build(){
+  const small=W0()<700,d=Math.min(devicePixelRatio||1,small?1.5:2);W=c.clientWidth;H=c.clientHeight;
+  c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  const o=document.createElement('canvas'),g=o.getContext('2d',{willReadFrequently:true});o.width=W;o.height=H;
+  g.font='100px Anton, Impact, sans-serif';
+  const size=Math.min(100*W*.9/g.measureText('SAMYAK').width,H*.6);U=Math.max(.4,size/380);
+  g.font=size+'px Anton, Impact, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('SAMYAK',W/2,H/2);
+  const data=g.getImageData(0,0,W,H).data,pts=[];
+  for(let y=0;y<H;y+=2)for(let i=0;i<W;i+=2)if(data[(y*W+i)*4+3]>128)pts.push([i,y]);
+  const n=Math.min(pts.length,small?2600:6000);
+  P=Array.from({length:n},(_,k)=>{
+    const [tx,ty]=pts[Math.floor(k*pts.length/n)],q=Math.random(),L=q<.7?0:q<.93?1:2;
+    return{tx,ty,L,ox:(Math.random()-.5)*W,oy:(Math.random()-.5)*H,vx:0,vy:0,a:Math.random()*6.283,
+      r:[2+Math.random()*3,7+Math.random()*7,18+Math.random()*26][L]*U,
+      w:[.0022,-.0015,.0008][L]*(.7+Math.random()*.6),red:Math.random()<.09,
+      s:[1.7,1.4,1.1][L]*(small?.9:1)};
+  });
+  if(still)draw(0);
+}
+function draw(t){
+  x.globalCompositeOperation='destination-out';x.fillStyle=still?'#000':'rgba(0,0,0,.45)';x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='source-over';
+  const R=W<700?90:160;
+  for(const red of [false,true]){
+    x.fillStyle=red?'#ff2d3f':'#f2f0ed';
+    for(const p of P){
+      if(p.red!==red)continue;
+      if(still){x.fillRect(p.tx,p.ty,p.s,p.s);continue}
+      const a=p.a+t*p.w,z=Math.sin(a),
+        hx=p.tx+Math.cos(a)*p.r*(1+S*3)+Math.sin(t*.0007+p.ty*.03)*2,
+        hy=p.ty+z*p.r*(p.L?.55:1)*(1+S*3);
+      const dx=hx+p.ox-m.x,dy=hy+p.oy-m.y,q=dx*dx+dy*dy;
+      if(q<R*R&&q>1){
+        const d=Math.sqrt(q),k=1-d/R,ux=dx/d,uy=dy/d;
+        const push=m.down?-1.6:d<R*.4?2.2:-.45,swirl=(p.L===1?-1:1)*2.4;
+        p.vx+=(ux*push-uy*swirl)*k+m.vx*k*.06;p.vy+=(uy*push+ux*swirl)*k+m.vy*k*.06;
+      }
+      p.vx=(p.vx-p.ox*.012)*.9;p.vy=(p.vy-p.oy*.012)*.9;p.ox+=p.vx;p.oy+=p.vy;
+      const s=p.s*(1+z*.3);
+      x.fillRect(hx+p.ox,hy+p.oy,s,s);
+    }
+  }
+  m.vx*=.85;m.vy*=.85;
+}
+function loop(t){draw(t);raf=seen&&!still?requestAnimationFrame(loop):0}
+function at(e){const b=c.getBoundingClientRect();const X=(e.clientX-b.left)*W/b.width,Y=(e.clientY-b.top)*H/b.height;if(m.x>-999){m.vx=Math.max(-30,Math.min(30,X-m.x));m.vy=Math.max(-30,Math.min(30,Y-m.y))}m.x=X;m.y=Y}
+function out(){m.x=m.y=-999;m.down=false}
+c.onpointermove=at;c.onpointerleave=c.onpointercancel=out;
+c.onpointerdown=e=>{at(e);m.down=true};
+c.onpointerup=e=>{m.down=false;if(e.pointerType!=='mouse')out()};
+c.onclick=()=>P.forEach(p=>{p.vx+=(Math.random()-.5)*26;p.vy+=(Math.random()-.5)*26});
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!raf&&P.length)raf=requestAnimationFrame(loop)}).observe(c);
+let lastW=0,timer;
+addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(innerWidth!==lastW||innerWidth>=760){lastW=innerWidth;build()}},200)});
+Promise.race([document.fonts.load('100px Anton'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{lastW=innerWidth;build();if(!still)raf=requestAnimationFrame(loop)});
+
+function $$h(){document.querySelectorAll('h2').forEach(h=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.innerHTML.replace(/<br>|\S/g,t=>t==='<br>'?t:`<span class="ch" aria-hidden="true">${t}</span>`)})}
+if(window.gsap&&window.ScrollTrigger&&!still){
+  gsap.registerPlugin(ScrollTrigger);
+  $$h();
+  gsap.utils.toArray('section:not(#contact) h2').forEach(h=>{const end=h.closest('#contact');gsap.from(h.querySelectorAll('.ch'),{
+    y:end?()=>gsap.utils.random(-250,250):110,x:end?()=>gsap.utils.random(-200,200):0,rotation:end?()=>gsap.utils.random(-180,180):12,
+    opacity:0,stagger:.05,duration:end?1.8:.9,ease:end?'elastic.out(1,.6)':'back.out(1.7)',scrollTrigger:{trigger:h,start:'top 90%',once:true}})});
+  gsap.to('.orb',{y:260,scrollTrigger:{trigger:'#about',scrub:1}});
+  gsap.utils.toArray('.rise:not(h2)').forEach(el=>gsap.from(el,{y:el.tagName==='H2'?100:40,opacity:0,skewY:el.tagName==='H2'?5:0,duration:1,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
+}
+const $$=q=>document.querySelectorAll(q),root=document.documentElement;
+function scrolled(){const y=scrollY;document.getElementById('prog').style.transform=`scaleX(${y/(root.scrollHeight-innerHeight||1)})`;
+  if(still)return;root.style.setProperty('--py',-(y*.15%80)+'px');
+  $$('.band div').forEach((b,i)=>b.style.transform=`translateX(${i%2?y*.3-1200:-y*.3}px)`)}
+addEventListener('scroll',scrolled,{passive:true});scrolled();
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav div a').forEach(a=>a.classList.toggle('now',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});
+$$('main section').forEach(n=>spy.observe(n));
+$$('[data-social]').forEach(a=>a.addEventListener('click',e=>{if(/_URL$/.test(a.getAttribute('href'))){e.preventDefault();a.querySelector('span').textContent='Link coming soon'}}));
+if(!still&&matchMedia('(pointer: fine)').matches){
+  $$('.btn,.mail,nav a').forEach(a=>{
+    a.onpointermove=e=>{const b=a.getBoundingClientRect();a.style.translate=`${(e.clientX-b.left-b.width/2)*.25}px ${(e.clientY-b.top-b.height/2)*.35}px`};
+    a.onpointerleave=()=>a.style.translate=''});
+  const shot=document.querySelector('.shot');
+  shot.onpointermove=e=>{const b=shot.getBoundingClientRect();shot.style.transform=`perspective(900px) rotateY(${((e.clientX-b.left)/b.width-.5)*10}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*10}deg)`};
+  shot.onpointerleave=()=>shot.style.transform='';
+}
+
+// scroll story
+if(window.gsap&&window.ScrollTrigger&&!still){
+  const all=q=>gsap.utils.toArray(q),mm=gsap.matchMedia();
+  const scrub=(trigger,start='top 90%',end='top 45%')=>({trigger,start,end,scrub:.6});
+  const hero=p=>{S=p;c.style.transform=`translateY(${-p*18}vh) scale(${1-p*.6})`;c.style.opacity=1-p*p;document.querySelector('.foot').style.opacity=1-p*3};
+  mm.add({wide:'(min-width:761px)',narrow:'(max-width:760px)'},ctx=>{
+    const wide=ctx.conditions.wide;
+    ScrollTrigger.create({trigger:'#hero',start:'top top',end:wide?'+=70%':'bottom top',pin:wide,onUpdate:t=>hero(t.progress),onRefresh:t=>hero(t.progress)});
+    gsap.from('.frame',{x:wide?-120:0,scale:.82,clipPath:'inset(18% 24% round 48px)',ease:'none',scrollTrigger:scrub('.frame','top 95%','top 30%')});
+    gsap.from('.screen .big',{scale:1.5,transformOrigin:'left top',ease:'none',scrollTrigger:scrub('.frame','top 95%','top 30%')});
+    gsap.from('.project>div:last-child',{x:wide?140:0,y:40,opacity:0,scrollTrigger:scrub('.project>div:last-child','top 95%','top 70%')});
+    all('.skill').forEach(r=>{
+      gsap.from(r.querySelector('h3'),{x:wide?-160:-40,opacity:0,ease:'none',scrollTrigger:scrub(r,'top 95%','top 65%')});
+      gsap.from(r.querySelector('p'),{x:wide?100:30,opacity:0,ease:'none',scrollTrigger:scrub(r,'top 90%','top 60%')});
+    });
+  });
+  all('.words').forEach(el=>{
+    el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+    gsap.from(el.children,{opacity:.12,y:14,stagger:.1,ease:'none',scrollTrigger:scrub(el,'top 85%','top 40%')});
+  });
+  gsap.to('.lead',{y:-50,ease:'none',scrollTrigger:scrub('#about','top bottom','bottom top')});
+  const path=document.querySelector('.path');
+  const line=p=>{path.style.setProperty('--p',p);const reach=p*path.offsetHeight;all('.step').forEach(n=>n.classList.toggle('on',n.offsetTop<=reach))};
+  ScrollTrigger.create({trigger:path,start:'top 65%',end:'bottom 65%',onUpdate:t=>line(t.progress),onRefresh:t=>line(t.progress)});
+  gsap.from('#contact .ch',{yPercent:120,rotation:i=>i%2?25:-25,opacity:0,stagger:.08,ease:'none',scrollTrigger:scrub('#contact','top 85%','top 15%')});
+  gsap.from('.social',{y:30,opacity:0,scrollTrigger:{trigger:'.social',start:'top 98%'}});
+  document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
+</script>
+</body>
+</html>
